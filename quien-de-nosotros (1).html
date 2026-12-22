@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#181724"><title>¿Quién de nosotros?</title><meta name="description" content="Un juego de cartas para descubrir a quién señala toda la familia."><style>
+*{box-sizing:border-box} :root{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#f9f3eb;background:#181724;font-synthesis:none}body{margin:0;min-height:100dvh;background:radial-gradient(ellipse at 50% 30%,#31273b,#181724 70%)}button,textarea,select{font:inherit}button{cursor:pointer;touch-action:manipulation}button:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #ffc76c;outline-offset:3px}main{max-width:530px;margin:auto;padding:20px 20px max(16px,env(safe-area-inset-bottom))}header{display:flex;align-items:center;justify-content:space-between}.brand{display:flex;align-items:center;gap:10px;font-size:15px;line-height:1.04}.brand strong{font-size:21px}.logo{width:44px;height:44px;border-radius:13px;background:#ffca73;color:#252131;display:grid;place-items:center;font-size:25px;font-weight:900;transform:rotate(-7deg);box-shadow:3px 4px 0 #c78d53}.icon{width:40px;height:40px;border-radius:50%;border:1px solid #65566e;background:transparent;color:#fff;font-size:20px;font-weight:bold}.intro{margin:30px 0 17px}.eyebrow{letter-spacing:.18em;color:#eabb80;font-size:12px;font-weight:800;margin:0 0 6px}.intro h1{font-size:clamp(28px,6.5vw,39px);margin:0;letter-spacing:-.05em;line-height:1.08}.intro>p:last-child{margin:9px 0 0;font-size:15px;color:#c7bfce}nav{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:23px}nav button{background:#282434;border:1px solid #55495d;color:#e4dae7;border-radius:100px;padding:8px 11px;font-size:13px;font-weight:650}nav button.active{background:#fff1dc;color:#251f2b;border-color:#fff1dc}.deck{position:relative;margin:0 8px 15px;isolation:isolate}.deck:before,.deck:after{content:"";position:absolute;inset:5px 3px -7px;border-radius:26px;background:#9c6d72;transform:rotate(-3deg);z-index:-1}.deck:after{background:#75617a;transform:rotate(3deg);z-index:-2}.card{--face:#a52d40;--ink:#fff2d6;position:relative;overflow:hidden;min-height:305px;aspect-ratio:1.15;display:flex;flex-direction:column;justify-content:space-between;border-radius:24px;padding:24px;background:var(--face);color:var(--ink);border:1px solid #ffffff36;box-shadow:0 13px 30px #0005}.card:before,.card:after{content:"";position:absolute;pointer-events:none;border:1px solid currentColor;opacity:.13;width:220px;height:220px;border-radius:50%;right:-110px;top:-105px;box-shadow:0 0 0 17px currentColor,0 0 0 18px var(--face),0 0 0 36px currentColor}.card:after{left:-150px;top:auto;bottom:-150px}.card-top,.card-bottom{display:flex;justify-content:space-between;align-items:center;position:relative;font-size:13px;letter-spacing:.09em;font-weight:800}.mini-logo{font-size:24px;line-height:1}.card-middle{position:relative;text-align:center;padding:15px 0}.prompt{font-size:17px;font-weight:650;opacity:.84}.card h2{font-size:clamp(25px,6.5vw,38px);line-height:1.12;letter-spacing:-.04em;margin:10px 0 0;overflow-wrap:anywhere;font-weight:850}.card-bottom{font-size:12px}.counter{display:flex;justify-content:space-between;align-items:center;margin:15px 0;color:#c6bbcd;font-size:13px}.link{background:none;border:0;color:#d9cace;text-decoration:underline;padding:4px}.primary{border:0;border-radius:15px;background:#ffcb78;color:#2c2230;width:100%;padding:16px;font-weight:850;font-size:17px;box-shadow:0 4px 0 #bd8a46}.primary:active{transform:translateY(3px);box-shadow:0 1px 0 #bd8a46}.primary span{margin-left:7px}.actions{display:flex;gap:9px;margin-top:12px}.actions button{flex:1;background:#282535;border:1px solid #5b5065;border-radius:12px;color:#f6edf9;padding:12px 8px;font-size:14px;font-weight:650}.actions button.primary{background:#ffcb78;color:#2c2230}.custom{width:100%;border:0;background:transparent;color:#e9cfae;padding:15px;font-size:15px;font-weight:650}.status{min-height:18px;margin:0;text-align:center;color:#e9cfae;font-size:13px}footer{margin-top:12px;text-align:center;color:#aaa0af;font-size:13px}dialog{border:1px solid #685971;background:#282435;color:#fff1e0;border-radius:20px;width:min(90%,420px);padding:24px;box-shadow:0 15px 70px #0009}dialog::backdrop{background:#100e18c0}dialog h2{margin-top:0;font-size:25px}dialog li{margin:10px 0}dialog p{color:#d5c7dc}dialog label{display:block;margin:10px 0 6px;font-weight:650}textarea,select{border:1px solid #6c6179;border-radius:10px;background:#181724;color:#fff;width:100%;padding:12px}textarea{min-height:100px;resize:vertical}.small{font-size:13px}.pop{animation:appear .24s ease-out}@keyframes appear{from{transform:scale(.965) rotate(-1deg);opacity:.5}to{transform:none;opacity:1}}@media(max-width:370px){main{padding:16px 14px}.intro{margin:22px 0 14px}.card{padding:18px;min-height:285px}nav{gap:5px}nav button{padding:7px 9px}}@media(prefers-reduced-motion:reduce){.pop{animation:none}}
+
+.share-options{display:grid;gap:12px;margin:18px 0}
+.share-options a,.share-options button{display:block;width:100%;text-align:center;text-decoration:none;background:#383244;color:#fff4e8;border:1px solid #6c6179;padding:14px 12px;border-radius:12px;font-weight:700;font-size:16px}
+.share-options a.whatsapp{background:#20764a;border-color:#20764a;color:white}
+.share-options button:disabled{opacity:.55;cursor:not-allowed}
+.share-preview{margin:0 0 15px;border-left:3px solid #ffcb78;padding-left:12px;font-weight:650;line-height:1.55}
+button:disabled{opacity:.55;cursor:not-allowed}
+
+</style></head>
+<body><main>
+<header><div class="brand"><div class="logo">¿?</div><div>¿Quién de<br><strong>nosotros?</strong></div></div><button id="info" class="icon" aria-label="Cómo jugar" title="Cómo jugar">?</button></header>
+<section class="intro"><p class="eyebrow">200 SITUACIONES ABSURDAS</p><h1>Todos a la de tres.</h1><p>Lee la carta. Contad hasta tres. ¡Señalad!</p></section>
+<nav id="categories" aria-label="Categoría" hidden style="display:none"></nav>
+<section class="game" aria-label="Carta del juego">
+<div class="deck"><article id="card" class="card"><div class="card-top"><span id="category"></span><span class="mini-logo">¿?</span></div><div class="card-middle"><span class="prompt">¿Quién de nosotros...</span><h2 id="question"></h2></div><div class="card-bottom"><span>1 · 2 · 3</span><span>¡SEÑALAD!</span></div></article></div>
+<div class="counter"><span id="progress"></span><button class="link" id="reset">Reiniciar mazo</button></div>
+<button id="next" class="primary">Sacar otra carta <span>✦</span></button>
+<div class="actions"><button id="share">↗ Compartir carta</button><button id="download">↓ Guardar imagen</button></div>
+<button id="custom" class="custom">＋ Crear mi propia carta</button><p class="status" id="status" role="status"></p>
+</section>
+<footer>Las mejores respuestas tienen una buena historia detrás.</footer>
+</main>
+<dialog id="help"><h2>¿Cómo jugamos?</h2><ol><li>Barajad las 200 situaciones absurdas.</li><li>Una persona lee la carta en voz alta.</li><li>Contad hasta tres y señalad a quien creáis que encaja mejor.</li><li>¡Que cuente su versión! Pasad a la siguiente carta.</li></ol><p>Para WhatsApp, comparte la imagen o guárdala y envíala al grupo familiar.</p><button class="primary" data-close="help">¡A jugar!</button></dialog>
+<dialog id="editor"><h2>Crea tu carta</h2><label for="own">¿Quién de nosotros...</label><textarea id="own" maxlength="160" placeholder="se comería todos los chocolates antes de la cena?"></textarea><label for="ownCat">Categoría</label><select id="ownCat"></select><p class="small">Tu carta se añade a tu mazo en este dispositivo.</p><div class="actions"><button data-close="editor">Cancelar</button><button id="add" class="primary">Crear carta</button></div></dialog>
+<dialog id="shareFallback"><h2>Compartir carta</h2><p class="share-preview" id="shareText"></p><p>Si tu navegador no permite compartir la imagen directamente, puedes guardarla y adjuntarla en WhatsApp o enviar la pregunta como texto.</p><div class="share-options"><button id="saveFromShare">Guardar imagen PNG</button><a id="wa" class="whatsapp" target="_blank" rel="noopener noreferrer">Enviar texto por WhatsApp</a><button id="copyQuestion">Copiar pregunta</button></div><button class="primary" data-close="shareFallback">Cerrar</button></dialog>
+<script>
+const groups=[
+{id:"risas",name:"Situaciones absurdas",emoji:"😂",face:"#d4773a",ink:"#291c23",questions:`
+sobreviviría mejor a una invasión de zombis?
+se perdería siguiendo el GPS?
+se haría famoso por accidente?
+saludaría a un desconocido pensando que es un amigo?
+intentaría arreglar algo y lo dejaría más raro?
+inventaría una excusa para no salir de la cama?
+se reiría en el momento menos oportuno?
+se convertiría en un meme familiar?
+podría hablar con un perro durante media hora?
+se vestiría de superhéroe para comprar el pan?
+ganaría un concurso de caras raras?
+se subiría al escenario sin saber qué hay que hacer?
+pediría indicaciones en otro idioma inventado?
+aparecería con dos calcetines diferentes?
+se haría un amigo en la cola del supermercado?
+podría convertirse en detective por un día?
+compraría algo solo porque tiene forma de dinosaurio?
+llevaría una maleta enorme para pasar una noche fuera?
+daría un discurso al ganar una partida de parchís?
+montaría una tienda de campaña en el salón?
+se inventaría una palabra y conseguiría que todos la usasen?
+ganaría una carrera en pijama?
+creería que ha encontrado un tesoro en el sofá?
+se quedaría atrapado en una conversación con un robot?
+haría una colección de objetos rarísimos?
+se comería una pizza con cuchara?
+saldría a por leche y volvería con una planta?
+se aprendería el nombre de todos los personajes de una serie?
+diría un trabalenguas sin equivocarse?
+montaría un karaoke improvisado?
+se haría amigo de un extraterrestre?
+se confundiría de puerta al salir de una fiesta?
+imitaría mejor a un pingüino?
+intentaría batir un récord mundial absurdo?
+se pondría a bailar con la música del ascensor?
+se quedaría encerrado en el baño de una casa ajena?
+se pondría las gafas de sol para dormir en el avión?
+contestaría «igualmente» cuando el camarero le dice buen provecho?
+entraría en un coche equivocado convencido de que es el suyo?
+aplaudiría cuando aterriza un avión de papel?
+se pasaría diez minutos explicando un chiste que nadie ha entendido?
+se presentaría a una boda equivocada y acabaría invitado?
+hablaría con el contestador automático como si fuera una persona?
+intentaría pagar con la tarjeta de la biblioteca?
+pediría una mesa para dos y aparecería con su mascota?
+entraría por una puerta que pone EMPUJAR tirando de ella?
+le pondría nombre a la aspiradora y hablaría de ella como una más de la familia?
+haría una videollamada con un filtro de patata sin darse cuenta?
+se disculparía con un maniquí después de chocarse con él?
+llegaría a la playa en pleno invierno con flotador y todo?
+se acordaría del cumpleaños de un personaje ficticio antes que del suyo?
+se llevaría un bocadillo a un restaurante por si no le gusta la comida?
+se pondría a contar chistes en medio de un atasco?
+intentaría salir de una tienda por el escaparate?
+haría una foto de grupo olvidando que lleva la cámara en modo selfie?
+se tiraría al sofá con tanto entusiasmo que perdería un calcetín?
+se vestiría elegantemente de cintura para arriba para una videollamada?
+se emocionaría al recibir una notificación de un paquete que pidió él mismo?
+confundiría la botella de champú con la de gel y tardaría en descubrirlo?
+intentaría doblar una sábana bajera y acabaría envuelto en ella?
+se llevaría el mando de la televisión al supermercado?
+llamaría a una puerta creyendo que es la de su casa?
+llevaría una cuchara en el bolsillo sin saber por qué?
+prepararía un discurso de agradecimiento por encontrar aparcamiento?
+le pondría una queja a una máquina de vending como si fuera el director de la empresa?
+se quedaría esperando delante de una puerta automática que no es automática?
+se inventaría una celebración anual por haber montado un mueble?
+saludaría solemnemente a una cámara de seguridad?
+se convertiría en alcalde de una isla desierta?
+adoptaría un monstruo que vive debajo de la cama?
+organizaría una huelga de fantasmas porque trabajan de noche?
+sería contratado como catador de nubes?
+se dejaría coronar rey de los pingüinos?
+convencería a un genio de la lámpara de que le conceda un cuarto deseo?
+se llevaría una almohada a un viaje a Marte?
+se haría rico vendiendo aire embotellado de su pueblo?
+intentaría domesticar a un dinosaurio usando premios de perro?
+abriría una oficina de reclamaciones para extraterrestres?
+retaría a un dragón a un concurso de cocina?
+se convertiría en guía turístico para fantasmas?
+se escondería dentro de una caja durante una invasión alienígena?
+propondría ponerle un nombre humano a un volcán?
+se haría influencer en una civilización medieval?
+enseñaría a un ejército de robots a bailar la conga?
+llevaría croquetas a una reunión de superhéroes?
+haría una fiesta de cumpleaños para un objeto mágico?
+se ofrecería a negociar con una banda de mapaches?
+inventaría una ley que obligase a todo el mundo a ir en zapatillas?
+acabaría trabajando de niñera de un dragón bebé?
+montaría una tienda de recuerdos en un agujero negro?
+se presentaría a unas elecciones en el reino de los animales?
+perdería una discusión contra un loro que solo sabe una frase?
+intentaría hacer autostop a una nave espacial?
+fundaría un club de fans de un fantasma?
+se compraría una guitarra para dar conciertos a las sirenas?
+pediría una pizza desde la Luna?
+sería expulsado de una escuela de magia por inventar un hechizo absurdo?
+convencería a un villano de dejar sus planes y abrir una cafetería?
+convertiría una máquina del tiempo en un servicio de entrega de desayunos?
+montaría un gimnasio para caracoles?
+organizaría una excursión guiada por el fondo de su nevera?
+ganaría una competición de siestas creativas?
+se apuntaría a un concurso de imitaciones sin preparar ninguna?
+haría una rueda de prensa después de ganar al escondite?
+entraría en un concurso de cocina pensando que es para comer?
+ganaría una medalla olímpica por recoger cosas con los pies?
+se presentaría a un concurso de talentos con su mascota como pareja?
+intentaría hacer una maratón caminando vestido de plátano?
+sería campeón mundial de inventar reglas sobre la marcha?
+se pondría un uniforme de árbitro para ver un partido desde el sofá?
+ganaría un concurso de hacer el ruido de un electrodoméstico?
+celebraría un empate como si hubiera ganado un Mundial?
+se inventaría una liga profesional de lanzamiento de peluches?
+haría trampas en piedra, papel o tijera usando una figura inventada?
+organizaría una entrega de premios a los mejores bostezos?
+se llevaría una silla plegable a una carrera para descansar a mitad?
+se pondría una medalla por conseguir levantarse a la primera?
+se aprendería una coreografía solo para salir cinco segundos en un vídeo?
+ganaría un concurso de caminar como un cangrejo?
+inventaría un deporte que solo se pueda jugar en el pasillo?
+haría de comentarista deportivo durante una partida de cartas?
+se apuntaría a un concurso de baile con dos pies izquierdos y mucha confianza?
+se pasaría una tarde entrenando para abrir botes de mermelada?
+presentaría un programa de televisión dedicado a encontrar calcetines perdidos?
+respondería a un cuestionario con canciones en lugar de palabras?
+crearía un equipo de fútbol integrado por peluches?
+entraría a un escape room y se pondría a ordenar la habitación?
+discutiría durante una hora por una jugada del UNO?
+sería capaz de convertir la compra semanal en una competición?
+se inventaría una mascota oficial para el equipo de su familia?
+participaría en un desfile de moda con la ropa puesta del revés?
+haría una entrada triunfal al salón con música de película?
+ganaría un concurso de estatuas y se quedaría dormido de pie?
+se organizaría su propia ceremonia de ascenso a jefe del sofá?
+llegaría a un hotel y preguntaría dónde tiene que hacer la cama?
+intentaría meter una sandía entera en una mochila pequeña?
+confundiría un baño de espuma con una fiesta de burbujas?
+se pondría un colador en la cabeza para hacerse una foto seria?
+tendría una conversación de emergencia con el altavoz inteligente?
+acabaría con purpurina en el pelo sin saber de dónde salió?
+se llevaría una planta a pasear como si fuera un perro?
+organizaría una cena de gala en el maletero del coche?
+personalizaría sus zapatillas con ojos y les pondría nombres?
+llamaría al servicio de atención al cliente porque su tostada salió torcida?
+intentaría hablar por el mando del garaje como si fuera un walkie-talkie?
+se pondría a leer el manual de instrucciones de un objeto evidentemente sencillo?
+se compraría un sombrero ridículo y lo defendería como una obra de arte?
+se haría una foto de pasaporte poniendo pose de modelo?
+montaría una exposición de sus dibujos de servilleta?
+se vestiría de detective para buscar el último yogur?
+se presentaría en una cena con un flan tamaño familiar solo para él?
+intentaría impresionar a todos con un truco de magia que no sale?
+se quedaría convencido de que la báscula de la cocina le está juzgando?
+hablaría como un narrador de documental mientras alguien cocina?
+pondría un cartel de «reservado» en su rincón favorito del sofá?
+haría una entrevista de trabajo a la mascota de la casa?
+inventaría una receta de cocina que acabaría teniendo nombre de planeta?
+montaría un campamento base para ir a recoger una cosa del trastero?
+pediría una pala enorme para hacer un castillo de arena minúsculo?
+se pondría un antifaz de dormir para ir a buscar algo al frigorífico?
+intentaría bailar claqué con chanclas?
+daría instrucciones al gato para que cuide la casa?
+se fabricaría un trofeo con el cartón de los cereales?
+organizaría un desfile de muñecos por toda la casa?
+intentaría enseñar a una planta a reaccionar a su nombre?
+se pasaría una hora buscando la mejor forma de colocar un imán en la nevera?
+usaría una linterna y una lupa para buscar una miga desaparecida?
+contaría una historia tan larga que los protagonistas acabarían jubilándose?
+se inventaría un documental sobre las costumbres de su familia?
+se quedaría a cargo de una tienda de sombreros y acabaría probándoselos todos?
+se pondría a hacer voces de dibujo animado en una conversación normal?
+decidiría que el desayuno es la ocasión perfecta para ponerse de etiqueta?
+inventaría una contraseña y luego necesitaría una pista para recordarla?
+se convencería de que las palomas tienen reuniones secretas?
+pediría un helado de un sabor imposible con total seriedad?
+haría una fiesta de inauguración de su nuevo colchón?
+aparecería en una entrevista con un dibujo pegado a la espalda?
+se propondría aprender a hablar como un pirata durante una semana?
+convertiría el viaje más corto en una expedición con mapa y brújula?
+improvisaría un desfile de trajes hechos con mantas?
+se pondría a narrar la vida de un caracol como si fuera una película de acción?
+organizaría una tertulia familiar para decidir el mejor tipo de patata?
+crearía una canción épica para anunciar que la cena está lista?
+inventaría una máquina que solo sirve para dar palmaditas en la espalda?
+se inventaría un código secreto para pedir postre?
+sería capaz de montar un museo de piedras encontradas en la calle?
+daría un discurso de bienvenida al repartidor de paquetes?
+se pondría un casco de bicicleta para resolver un rompecabezas?
+compraría unas gafas gigantes para ver la letra pequeña?
+se disfrazaría de semáforo para una fiesta de disfraces?
+haría una reseña de cinco estrellas de su propio bocadillo?
+se presentaría a un casting para hacer de árbol y pediría un papel protagonista?
+decidiría hacer una barbacoa de verduras imaginarias?
+interrumpiría una película para avisar a los personajes de lo que va a pasar?
+diseñaría una bandera para el grupo familiar de WhatsApp?
+haría un concurso para elegir el nombre oficial del coche?
+convocaría una reunión de urgencia porque se acabaron las galletas?
+se inventaría un idioma para comunicarse durante la cena?
+llegaría de vacaciones hablando con un acento completamente inventado?
+se declararía campeón absoluto de elegir la película que nadie acaba viendo?
+`}
+];
+const deck=groups.flatMap(g=>g.questions.trim().split("\n").map((q,i)=>({id:g.id+"-"+i,category:g.id,q})));
+
+"use strict";
+const $=id=>document.getElementById(id);
+let own=[];try{own=JSON.parse(localStorage.getItem("qdn-custom")||"[]");if(!Array.isArray(own))own=[];own=own.filter(x=>x&&typeof x.q==="string"&&groups.some(g=>g.id===x.category));}catch{}
+let selected="risas", pile=[], current=null, seen=0,total=0;
+let prepared=null, imagePending=null;
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const groupFor=c=>groups.find(g=>g.id===c.category);
+function buildNav(){const categories=groups;$("categories").replaceChildren(...categories.map(g=>{const b=document.createElement("button");b.textContent=g.emoji+" "+g.name;b.className=g.id===selected?"active":"";b.setAttribute("aria-pressed",g.id===selected);b.onclick=()=>{selected=g.id;start()};return b}))}
+function start(){let all=[...deck,...own].filter(c=>selected==="all"||c.category===selected);pile=shuffle(all);total=pile.length;seen=0;buildNav();next()}
+function display(){const g=groupFor(current);$("category").textContent=g.emoji+" "+g.name.toUpperCase();$("question").textContent=current.q;$("card").style.setProperty("--face",g.face);$("card").style.setProperty("--ink",g.ink);$("card").classList.remove("pop");void $("card").offsetWidth;$("card").classList.add("pop");$("progress").textContent="Carta "+seen+" de "+total;$("next").innerHTML=pile.length?"Sacar otra carta <span>✦</span>":"Barajar de nuevo <span>✦</span>";$("status").textContent="";prepareImage()}
+function next(){if(!pile.length){if(current){const prev=current.id;let all=[...deck,...own].filter(c=>selected==="all"||c.category===selected);pile=shuffle(all);if(pile.length>1&&pile[pile.length-1].id===prev)[pile[0],pile[pile.length-1]]=[pile[pile.length-1],pile[0]];total=pile.length;seen=0}else return;}current=pile.pop();seen++;display()}
+$("next").onclick=next;$("reset").onclick=start;$("info").onclick=()=>$("help").showModal();$("custom").onclick=()=>$("editor").showModal();
+document.querySelectorAll("[data-close]").forEach(b=>b.onclick=()=>$(b.dataset.close).close());
+groups.forEach(g=>{const option=document.createElement("option");option.value=g.id;option.textContent=g.emoji+" "+g.name;$("ownCat").append(option)});
+$("add").onclick=()=>{let q=$("own").value.trim().replace(/^¿?quién de nosotros[. …]*\s*/i,"").replace(/^¿/,"");if(!q){$("own").focus();return}if(!q.endsWith("?"))q+="?";q=q.charAt(0).toLowerCase()+q.slice(1);const c={id:"own-"+Date.now(),category:$("ownCat").value,q};own.push(c);try{localStorage.setItem("qdn-custom",JSON.stringify(own))}catch{}$("editor").close();$("own").value="";selected=c.category;pile=shuffle([...deck,...own].filter(x=>x.category===selected&&x.id!==c.id));total=pile.length+1;current=c;seen=1;buildNav();display()};
+function lines(ctx,txt,width){const words=txt.split(/\s+/);let out=[],line="";for(let w of words){if(ctx.measureText(line?line+" "+w:w).width>width&&line){out.push(line);line=w}else line=line?line+" "+w:w}if(line)out.push(line);return out}
+function imageBlob(card){const g=groupFor(card);const canvas=document.createElement("canvas");canvas.width=1080;canvas.height=1350;const ctx=canvas.getContext("2d");ctx.fillStyle="#191824";ctx.fillRect(0,0,1080,1350);ctx.fillStyle=g.face;ctx.beginPath();if(ctx.roundRect)ctx.roundRect(56,56,968,1238,53);else ctx.rect(56,56,968,1238);ctx.fill();ctx.save();ctx.beginPath();if(ctx.roundRect)ctx.roundRect(56,56,968,1238,53);else ctx.rect(56,56,968,1238);ctx.clip();ctx.globalAlpha=.12;ctx.strokeStyle=g.ink;ctx.lineWidth=3;for(let i=0;i<5;i++){ctx.beginPath();ctx.arc(1030,70,115+i*42,0,Math.PI*2);ctx.stroke();ctx.beginPath();ctx.arc(65,1280,115+i*42,0,Math.PI*2);ctx.stroke()}ctx.restore();ctx.fillStyle=g.ink;ctx.textAlign="center";ctx.font="bold 32px system-ui";ctx.fillText(g.emoji+" "+g.name.toUpperCase(),540,180);ctx.font="900 48px system-ui";ctx.fillText("¿Quién de nosotros...",540,370);let fs=76,wrap;do{ctx.font="900 "+fs+"px system-ui";wrap=lines(ctx,card.q,820);if(wrap.length<=6&&wrap.every(x=>ctx.measureText(x).width<=820))break;fs-=4}while(fs>32);const step=fs*1.14;wrap.forEach((v,i)=>ctx.fillText(v,540,705-(wrap.length-1)*step/2+i*step));ctx.font="bold 40px system-ui";ctx.fillText("1 · 2 · 3",540,1115);ctx.font="600 31px system-ui";ctx.fillText("RESPONDE CON UN NOMBRE",540,1170);return new Promise((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(new Error("No se pudo crear la imagen")),"image/png"))}
+
+function prepareImage(){
+  const card=current;
+  prepared=null;
+  $("share").disabled=true;
+  $("download").disabled=true;
+  imagePending=Promise.resolve().then(()=>imageBlob(card)).then(blob=>{
+    if(current===card){
+      prepared={card,blob,file:typeof File==="function"?new File([blob],"quien-de-nosotros.png",{type:"image/png"}):null};
+    }
+    return blob;
+  }).catch(()=>null).finally(()=>{
+    if(current===card){$("share").disabled=false;$("download").disabled=false;}
+  });
+}
+function questionText(){return "🎴 ¿Quién de nosotros "+current.q+"\n\n¡Responde con un nombre!";}
+function canShareImage(){
+  try{return !!(prepared?.file && prepared.card===current && typeof navigator.share==="function" && typeof navigator.canShare==="function" && navigator.canShare({files:[prepared.file]}));}catch{return false;}
+}
+function fallback(){
+  $("shareText").textContent=questionText();
+  $("wa").href="https://wa.me/?text="+encodeURIComponent(questionText());
+  $("saveFromShare").disabled=!prepared?.blob;
+  if(!$("shareFallback").open)$("shareFallback").showModal();
+}
+function download(){
+  try{
+    if(!prepared?.blob || prepared.card!==current) throw new Error("Imagen no disponible");
+    const url=URL.createObjectURL(prepared.blob);
+    const a=document.createElement("a");
+    a.href=url;
+    a.download="quien-de-nosotros.png";
+    document.body.appendChild(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),60000);
+    $("status").textContent="Imagen preparada. Adjunta el PNG en WhatsApp.";
+    if($("shareFallback").open)$("shareFallback").close();
+  }catch{
+    $("status").textContent="No se pudo guardar la imagen en este navegador. Puedes enviar el texto por WhatsApp.";
+    if(!$("shareFallback").open)fallback();
+  }
+}
+function share(){
+  if(!canShareImage()){fallback();return;}
+  // The card is pre-rendered. Call the native share UI synchronously
+  // in the actual click event, without losing transient user activation.
+  try{
+    navigator.share({files:[prepared.file],title:"¿Quién de nosotros?"}).catch(e=>{
+       if(e?.name!=="AbortError")fallback();
+    });
+  }catch{fallback();}
+}
+$("download").onclick=download;
+$("share").onclick=share;
+$("saveFromShare").onclick=download;
+$("copyQuestion").onclick=async()=>{
+  try{
+    if(!navigator.clipboard?.writeText)throw new Error();
+    await navigator.clipboard.writeText(questionText());
+    $("copyQuestion").textContent="¡Pregunta copiada!";
+  }catch{
+    $("shareText").setAttribute("tabindex","0");
+    const range=document.createRange();range.selectNodeContents($("shareText"));
+    const selection=window.getSelection();selection.removeAllRanges();selection.addRange(range);
+    $("copyQuestion").textContent="Texto seleccionado: mantenlo pulsado para copiar";
+  }
+};
+start();
+
+</script></body></html>
